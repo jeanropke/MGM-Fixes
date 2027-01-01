@@ -6,7 +6,9 @@ MGM-Fixes keeps the original vertical field of view and expands the horizontal v
 
 ## Install
 
-You need a working copy of Minigolf Maniacs 1.0, a writable game folder and .NET Framework 4.x. The patcher runs locally. You supply the original game files.
+This project does not include any original game files. A working copy of Minigolf Maniacs 1.0 is required.
+
+The patcher runs locally and requires .NET Framework 4.x and write access to the game folder.
 
 1. Close the game and back up your saves.
 2. Download `MGM-Fixes-Patch.zip` from **Releases** and extract it.
@@ -92,5 +94,3 @@ Both scripts accept an existing output directory through `-Destination` and refu
 - `preferences.cjs` updates the Preferences menu in a separate script archive.
 - `make-patch.cjs` represents unchanged data as references to the player's original files. `Patcher.cs` applies the embedded changes and verifies the results.
 - `release.ps1` builds in a temporary directory without copying saves. It runs `test-patch.cjs` to check installation, reinstallation, save preservation and file conflicts before packaging only `MGM-Fixes-Patcher.exe` and `INSTALL.txt`.
-
-**Publish only the patch source and the generated patch ZIP.** The locally generated `MGM-Fixes.exe` and `MGM-Fixes.rbx` contain original game data. Keep them, the game files, personal settings and backups out of the repository and release assets.
