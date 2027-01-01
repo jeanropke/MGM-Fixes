@@ -1,0 +1,14 @@
+# Only track patch sources and documentation. Keep game data and builds local.
+/*
+!/.gitattributes
+!/.gitignore
+!/build.ps1
+!/display.manifest
+!/display.s
+!/INSTALL.txt
+!/make-patch.cjs
+!/Patcher.cs
+!/preferences.cjs
+!/README.md
+!/release.ps1
+!/test-patch.cjs

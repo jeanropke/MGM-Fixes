@@ -1,0 +1,29 @@
+MGM-Wide for Minigolf Maniacs 1.0
+================================
+
+You need a working Windows copy of Minigolf Maniacs 1.0 and .NET Framework 4.x.
+This download contains only the patcher and these instructions.
+
+1. Close the game and back up your saves.
+2. Extract the ZIP and double-click MGM-Wide-Patcher.exe.
+3. Drag your game folder into the console window and press Enter.
+   If the patcher is already next to MINIGOLF.EXE, it uses that folder.
+4. Start MGM-Wide.exe from the game folder and open Preferences.
+5. Choose Display Mode, Resolution and HUD Scale. Click Save Settings
+   to apply the changes immediately. Enter a course to see the new HUD.
+
+Borderless with Auto fills the primary display. Windowed with Auto uses
+a smaller window. HUD Scale defaults to Auto. Choose 100% for the
+original HUD size. Press F12 to quit the game.
+
+The patcher verifies MINIGOLF.EXE and scripts.rbx and leaves both intact.
+If MINIGOLF.CFG is missing, run MINIGOLFCONFIG.EXE and save your settings.
+An existing MGM-WIDE.CFG is always preserved. The two versions save progress
+separately after the first installation.
+
+To update, move older copies of MGM-Wide.exe and mgmwide.rbx to a backup
+folder first. Keep MGM-WIDE.CFG in place and run the new patcher.
+
+To uninstall, remove MGM-Wide.exe and mgmwide.rbx. Keep MGM-WIDE.CFG if you
+want to retain your progress. You can remove w-game.txt and w-errs.txt.
+Start MINIGOLF.EXE to play the original game.
