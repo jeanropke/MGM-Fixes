@@ -12,3 +12,11 @@
 !/README.md
 !/release.ps1
 !/test-patch.cjs
+
+# Screenshots for the README
+!/screenshots/
+/screenshots/*
+!/screenshots/wacky-windmill.jpg
+!/screenshots/preferences.png
+!/screenshots/hud-100.jpg
+!/screenshots/hud-150.jpg

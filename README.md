@@ -2,6 +2,8 @@
 
 An unofficial widescreen patch for **Minigolf Maniacs 1.0** on Windows. Play in a borderless or framed window, adjust the in-game HUD, and change display settings without restarting.
 
+![Wacky Windmill in widescreen, with the tee and windmill visible across the course](screenshots/wacky-windmill.jpg)
+
 MGM-Fixes keeps the original vertical field of view and expands the horizontal view on wider screens. The menus retain their 4:3 proportions with side margins. The game renders the 3D scene at your selected resolution, independently of the HUD scale.
 
 ## Install
@@ -27,6 +29,8 @@ The patcher verifies both original files, reconstructs the modified files in mem
 
 Use the arrows beside **Display Mode**, **Resolution** and **HUD Scale**. Click **Save Settings** to apply the changes immediately and return to the main menu. The pink back arrow discards changes. Press **F12** to quit the game.
 
+![Preferences showing Windowed mode, 1920 × 1080 resolution and 125% HUD scale](screenshots/preferences.png)
+
 | Display mode | Auto resolution | Selected resolution |
 | --- | --- | --- |
 | Borderless (default) | Fills the primary display | Centered window without a frame |
@@ -39,6 +43,12 @@ If Windows rejects a display change, the game tries to restore the previous wind
 ### HUD scale
 
 Enter a course to see the new size of the text, power meter, stroke counter and pause menu. The main menus keep their usual size.
+
+Both screenshots show Crystal Cliffs at 1600 × 900. Compare the course name and stroke counter in the top corners.
+
+| HUD at 100% | HUD at 150% |
+| :---: | :---: |
+| ![Crystal Cliffs with the original HUD size](screenshots/hud-100.jpg) | ![Crystal Cliffs with larger HUD text and stroke counter](screenshots/hud-150.jpg) |
 
 | Game area height | Automatic HUD scale |
 | --- | --- |
