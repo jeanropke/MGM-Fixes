@@ -13,17 +13,17 @@ if (!$Destination) { $Destination = $root }
 $Destination = (Resolve-Path -LiteralPath $Destination).ProviderPath
 $source = Join-Path $root 'MINIGOLF.EXE'
 $assemblyOptions = @()
-$filename = 'MGM-Wide.exe'
+$filename = 'MGM-Fixes.exe'
 if ($Width -or $Height) {
     if ($Width -lt 640 -or $Height -lt 480 -or $Width -gt 16384 -or $Height -gt 16384 -or 3*$Width -lt 4*$Height) {
         throw 'Use a resolution from 640x480 to 16384x16384 with an aspect ratio of 4:3 or wider.'
     }
     $assemblyOptions = @("-Wa,-defsym,fixedWidth=$Width", "-Wa,-defsym,fixedHeight=$Height")
-    $filename = "MGM-Wide-${Width}x${Height}.exe"
+    $filename = "MGM-Fixes-${Width}x${Height}.exe"
 }
 $output = Join-Path $Destination $filename
-$config = Join-Path $Destination 'MGM-WIDE.CFG'
-$scripts = Join-Path $Destination 'mgmwide.rbx'
+$config = Join-Path $Destination 'MGM-FIXES.CFG'
+$scripts = Join-Path $Destination 'MGM-Fixes.rbx'
 if (Test-Path -LiteralPath $output) { throw "File already exists at $output" }
 if ((Get-FileHash -LiteralPath $source).Hash -ne 'E89C0A5BEB28466ADBE59ECC781E004596841260831ED85572B768FFC66073E5') {
     throw 'Unsupported version of MINIGOLF.EXE.'
@@ -34,8 +34,8 @@ if ((Get-FileHash -LiteralPath (Join-Path $root 'scripts.rbx')).Hash -ne 'D141AB
 $temp = [IO.Directory]::CreateDirectory((Join-Path $env:TEMP ([guid]::NewGuid().ToString()))).FullName
 $object = Join-Path $temp 'display.o'
 $binary = Join-Path $temp 'display.bin'
-$exe = Join-Path $temp 'MGM-Wide.exe'
-$pack = Join-Path $temp 'mgmwide.rbx'
+$exe = Join-Path $temp 'MGM-Fixes.exe'
+$pack = Join-Path $temp 'MGM-Fixes.rbx'
 try {
     & node "$PSScriptRoot\preferences.cjs" "$root\scripts.rbx" $pack
     if ($LASTEXITCODE) { throw 'Failed to build the Preferences menu.' }
@@ -53,30 +53,37 @@ try {
     [BitConverter]::GetBytes([int]0xe8e00).CopyTo($game,0x1f8)
     # File offsets in .text match the relative virtual addresses in this build.
     foreach ($range in @(
-        (0x109c,0x10df), (0x1890,0x18f9), (0x1900,0x1972), (0x2662,0x2688),
+        (0x109c,0x10df), (0x1890,0x18f9), (0x1900,0x1972), (0x23c0,0x23c4),
+        (0x2662,0x2688),
         (0xb518,0xb522), (0x57460,0x574a4), (0xd8211,0xd82b8), (0xd82f5,0xd8316),
         (0xd96d1,0xd96ec), (0xd9800,0xd980b), (0xd98fc,0xd9904), (0xe97c0,0xe9e00)
     )) {
         $start, $end = $range
         [Array]::Copy($code, $start, $game, $start, ($end - $start))
     }
-    # Keep filenames the same length, including the virtual path used for saves.
+    # Both configuration strings have padding. Check that the new name and
+    # its terminator fit without changing the next field.
     function Set-GameFilename([int]$Offset, [string]$Old, [string]$New) {
-        if ($Old.Length -ne $New.Length -or [Text.Encoding]::ASCII.GetString($game,$Offset,$Old.Length) -cne $Old) {
+        $expected = $Old.PadRight($New.Length + 1, [char]0)
+        $actual = [Text.Encoding]::ASCII.GetString($game,$Offset,$expected.Length)
+        if (![string]::Equals($actual, $expected, [StringComparison]::Ordinal)) {
             throw "Unexpected filename at offset $Offset"
         }
         [Text.Encoding]::ASCII.GetBytes($New).CopyTo($game, $Offset)
     }
-    Set-GameFilename 0xf25ec 'MINIGOLF.CFG' 'MGM-WIDE.CFG'
-    Set-GameFilename 0xf25bc 'scripts.rbx' 'mgmwide.rbx'
-    Set-GameFilename 0xf32e5 'minigolf.cfg' 'mgm-wide.cfg'
-    Set-GameFilename 0x124768 'stderr.txt' 'w-errs.txt'
-    Set-GameFilename 0x124774 'stdout.txt' 'w-game.txt'
+    Set-GameFilename 0xf25ec 'MINIGOLF.CFG' 'MGM-FIXES.CFG'
+    Set-GameFilename 0xf32e5 'minigolf.cfg' 'mgm-fixes.cfg'
+    Set-GameFilename 0x124768 'stderr.txt' 'f-errs.txt'
+    Set-GameFilename 0x124774 'stdout.txt' 'f-game.txt'
     [IO.File]::WriteAllBytes($exe, $game)
     & $ManifestTool -nologo -manifest "$PSScriptRoot\display.manifest" "-outputresource:$exe;#1"
     if ($LASTEXITCODE) { throw 'Failed to embed the DPI manifest.' }
     if (!$SkipConfig -and !(Test-Path -LiteralPath $config)) {
-        [IO.File]::Copy((Join-Path $root 'MINIGOLF.CFG'), $config)
+        $sourceConfig = Join-Path $root 'MGM-WIDE.CFG'
+        if (!(Test-Path -LiteralPath $sourceConfig -PathType Leaf)) {
+            $sourceConfig = Join-Path $root 'MINIGOLF.CFG'
+        }
+        [IO.File]::Copy($sourceConfig, $config)
     }
     if (!(Test-Path -LiteralPath $scripts)) { [IO.File]::Copy($pack, $scripts) }
     [IO.File]::Copy($exe, $output)

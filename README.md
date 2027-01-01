@@ -1,25 +1,25 @@
-# MGM-Wide
+# MGM-Fixes
 
 An unofficial widescreen patch for **Minigolf Maniacs 1.0** on Windows. Play in a borderless or framed window, adjust the in-game HUD, and change display settings without restarting.
 
-MGM-Wide keeps the original vertical field of view and expands the horizontal view on wider screens. The menus retain their 4:3 proportions with side margins. The game renders the 3D scene at your selected resolution, independently of the HUD scale.
+MGM-Fixes keeps the original vertical field of view and expands the horizontal view on wider screens. The menus retain their 4:3 proportions with side margins. The game renders the 3D scene at your selected resolution, independently of the HUD scale.
 
 ## Install
 
 You need a working copy of Minigolf Maniacs 1.0, a writable game folder and .NET Framework 4.x. The patcher runs locally. You supply the original game files.
 
 1. Close the game and back up your saves.
-2. Download `MGM-Wide-Patch.zip` from **Releases** and extract it.
-3. Run `MGM-Wide-Patcher.exe`. Drag your game folder into the console and press Enter. If you put the patcher beside `MINIGOLF.EXE`, it uses that folder automatically.
-4. Launch **MGM-Wide.exe** and open **Preferences**.
+2. Download `MGM-Fixes-Patch.zip` from **Releases** and extract it.
+3. Run `MGM-Fixes-Patcher.exe`. Drag your game folder into the console and press Enter. If you put the patcher beside `MINIGOLF.EXE`, it uses that folder automatically.
+4. Launch **MGM-Fixes.exe** and open **Preferences**.
 
 For command-line installation, pass the game folder as the only argument.
 
 ```powershell
-.\MGM-Wide-Patcher.exe "C:\Games\Minigolf Maniacs"
+.\MGM-Fixes-Patcher.exe "C:\Games\Minigolf Maniacs"
 ```
 
-The patcher verifies both original files, reconstructs the modified files in memory and checks their SHA-256 hashes before installation. Running it again keeps matching files and your existing save. If it finds a conflicting version, move the old `MGM-Wide.exe` and `mgmwide.rbx` to a backup folder and try again.
+The patcher verifies both original files, reconstructs the modified files in memory and checks their SHA-256 hashes before installation. Running it again keeps matching files and your existing save. If it finds a conflicting version, move the old `MGM-Fixes.exe` and `MGM-Fixes.rbx` to a backup folder and try again.
 
 ## Display settings
 
@@ -49,14 +49,14 @@ Enter a course to see the new size of the text, power meter, stroke counter and 
 
 ## Saves and removal
 
-The first installation copies `MINIGOLF.CFG` to `MGM-WIDE.CFG`. If the original file is missing, run `MINIGOLFCONFIG.EXE` and save your settings first. Each version then saves progress independently.
+The patcher always keeps an existing `MGM-FIXES.CFG`. On first installation it copies your progress and preferences from `MGM-WIDE.CFG` if you previously used **MGM-Wide**. Otherwise it copies `MINIGOLF.CFG`. If neither file exists, run `MINIGOLFCONFIG.EXE` and save your settings first. Each version then saves progress independently.
 
 | Launcher | Progress and settings | Logs |
 | --- | --- | --- |
-| `MGM-Wide.exe` | `MGM-WIDE.CFG` | `w-game.txt`, `w-errs.txt` |
+| `MGM-Fixes.exe` | `MGM-FIXES.CFG` | `f-game.txt`, `f-errs.txt` |
 | `MINIGOLF.EXE` | `MINIGOLF.CFG` | `stdout.txt`, `stderr.txt` |
 
-Start **MINIGOLF.EXE** to play the original version at any time. To uninstall the patch, remove `MGM-Wide.exe` and `mgmwide.rbx`. The two MGM-Wide logs can also be removed. **Keep or back up MGM-WIDE.CFG to retain your progress.**
+Start **MINIGOLF.EXE** to play the original version at any time. To uninstall the patch, remove `MGM-Fixes.exe` and `MGM-Fixes.rbx`. The two MGM-Fixes logs can also be removed. **Keep or back up MGM-FIXES.CFG to retain your progress.**
 
 ## Supported files
 
@@ -82,15 +82,15 @@ $game = 'C:\Games\Minigolf Maniacs'
 # Build directly into a local game folder for testing.
 .\build.ps1 -GameDirectory $game
 
-# Test Auto with a fixed size using MGM-Wide-1600x900.exe.
+# Test Auto with a fixed size using MGM-Fixes-1600x900.exe.
 .\build.ps1 -GameDirectory $game -Width 1600 -Height 900
 ```
 
-Both scripts accept an existing output directory through `-Destination` and refuse to overwrite an existing executable or ZIP. The direct build reuses a matching script archive and preserves an existing `MGM-WIDE.CFG`.
+Both scripts accept an existing output directory through `-Destination` and refuse to overwrite an existing executable or ZIP. The direct build reuses a matching script archive and preserves an existing `MGM-FIXES.CFG`.
 
 - `display.s` implements the window, projection, input and HUD changes. `build.ps1` assembles the code and embeds `display.manifest` for DPI awareness.
 - `preferences.cjs` updates the Preferences menu in a separate script archive.
 - `make-patch.cjs` represents unchanged data as references to the player's original files. `Patcher.cs` applies the embedded changes and verifies the results.
-- `release.ps1` builds in a temporary directory without copying saves. It runs `test-patch.cjs` to check installation, reinstallation, save preservation and file conflicts before packaging only `MGM-Wide-Patcher.exe` and `INSTALL.txt`.
+- `release.ps1` builds in a temporary directory without copying saves. It runs `test-patch.cjs` to check installation, reinstallation, save preservation and file conflicts before packaging only `MGM-Fixes-Patcher.exe` and `INSTALL.txt`.
 
-**Publish only the patch source and the generated patch ZIP.** The locally generated `MGM-Wide.exe` and `mgmwide.rbx` contain original game data. Keep them, the game files, personal settings and backups out of the repository and release assets.
+**Publish only the patch source and the generated patch ZIP.** The locally generated `MGM-Fixes.exe` and `MGM-Fixes.rbx` contain original game data. Keep them, the game files, personal settings and backups out of the repository and release assets.

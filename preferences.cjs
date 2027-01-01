@@ -1,4 +1,4 @@
-// Generate a separate RBX for MGM-Wide. Keep the original scripts intact.
+// Generate a separate RBX for MGM-Fixes. Keep the original scripts intact.
 const fs = require('node:fs')
 const assert = require('node:assert/strict')
 const [, , source, destination] = process.argv

@@ -7,7 +7,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $GameDirectory).ProviderPath
-$zip = Join-Path (Resolve-Path -LiteralPath $Destination).ProviderPath 'MGM-Wide-Patch.zip'
+$zip = Join-Path (Resolve-Path -LiteralPath $Destination).ProviderPath 'MGM-Fixes-Patch.zip'
 if (Test-Path -LiteralPath $zip) { throw "File already exists at $zip" }
 $buildOptions = @{}
 if ($LLVM) { $buildOptions.LLVM = $LLVM }
@@ -15,7 +15,7 @@ if ($ManifestTool) { $buildOptions.ManifestTool = $ManifestTool }
 
 $temp = [IO.Directory]::CreateDirectory((Join-Path $env:TEMP ([guid]::NewGuid().ToString()))).FullName
 $patch = Join-Path $temp 'changes.bin'
-$installer = Join-Path $temp 'MGM-Wide-Patcher.exe'
+$installer = Join-Path $temp 'MGM-Fixes-Patcher.exe'
 $archive = Join-Path $temp 'release.zip'
 try {
     & "$PSScriptRoot\build.ps1" -GameDirectory $root -Destination $temp -SkipConfig @buildOptions | Out-Null
@@ -31,7 +31,7 @@ try {
     [IO.File]::Copy($archive, $zip)
     Write-Output $zip
 } finally {
-    foreach ($name in @('MGM-Wide.exe', 'mgmwide.rbx', 'changes.bin', 'MGM-Wide-Patcher.exe', 'release.zip')) {
+    foreach ($name in @('MGM-Fixes.exe', 'MGM-Fixes.rbx', 'changes.bin', 'MGM-Fixes-Patcher.exe', 'release.zip')) {
         [IO.File]::Delete((Join-Path $temp $name))
     }
     [IO.Directory]::Delete($temp)

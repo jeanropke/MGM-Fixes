@@ -86,6 +86,11 @@ center:
     ret
 .org 0x1972, 0x90
 
+# The new archive name does not fit in the original scripts.rbx slot.
+.equ archive_offset, 0xe9df0
+.org 0x23c0
+    .long 0x400000 + archive_offset
+
 # Read SM_CXSCREEN and SM_CYSCREEN instead of assuming a 4:3 desktop.
 .org 0x2662
     call read_display
@@ -196,6 +201,7 @@ cleanup:
 
 # Free space at the end of .text. Addresses are absolute in this fixed image.
 .org 0xe97c0
+# Keep the existing display keys so earlier saves retain their settings.
 .asciz "WideWindow"
 .org 0xe97d0
 .asciz "WideWidth"
@@ -548,4 +554,6 @@ refresh_menu:
     pop esi
     leave
     ret
+.org archive_offset, 0x90
+    .asciz "MGM-Fixes.rbx"
 .org 0xe9e00, 0x90

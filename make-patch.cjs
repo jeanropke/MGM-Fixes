@@ -55,8 +55,8 @@ function encode(original, modified) {
   console.log(modified + ' needs ' + added + ' new bytes out of ' + target.length)
 }
 
-encode('MINIGOLF.EXE', 'MGM-Wide.exe')
-encode('scripts.rbx', 'mgmwide.rbx')
+encode('MINIGOLF.EXE', 'MGM-Fixes.exe')
+encode('scripts.rbx', 'MGM-Fixes.rbx')
 const patch = Buffer.concat(chunks)
 // Stop for review if a build starts including large blocks of data.
 if (patch.length > 16384) throw Error('Unexpected patch size. Inspect the changes before packaging.')

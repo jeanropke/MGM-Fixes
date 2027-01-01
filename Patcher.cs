@@ -74,24 +74,25 @@ internal static class Patcher
                 throw new InvalidDataException("Unexpected data at the end of the patch.");
         }
 
-        string exePath = Path.Combine(folder, "MGM-Wide.exe");
-        string rbxPath = Path.Combine(folder, "mgmwide.rbx");
-        string cfgPath = Path.Combine(folder, "MGM-WIDE.CFG");
+        string exePath = Path.Combine(folder, "MGM-Fixes.exe");
+        string rbxPath = Path.Combine(folder, "MGM-Fixes.rbx");
+        string cfgPath = Path.Combine(folder, "MGM-FIXES.CFG");
         bool writeExe = NeedsFile(exePath, exe);
         bool writeRbx = NeedsFile(rbxPath, rbx);
         if (!File.Exists(cfgPath))
         {
-            string original = Path.Combine(folder, "MINIGOLF.CFG");
+            string original = Path.Combine(folder, "MGM-WIDE.CFG");
+            if (!File.Exists(original)) original = Path.Combine(folder, "MINIGOLF.CFG");
             if (!File.Exists(original))
                 throw new FileNotFoundException("Missing MINIGOLF.CFG. Run MINIGOLFCONFIG.EXE and save the settings first.");
             InstallFile(cfgPath, File.ReadAllBytes(original));
-            Console.WriteLine("Copied your current settings and progress to MGM-WIDE.CFG.");
+            Console.WriteLine("Copied settings and progress from " + Path.GetFileName(original) + " to MGM-FIXES.CFG.");
         }
-        else Console.WriteLine("Kept your existing MGM-WIDE.CFG.");
+        else Console.WriteLine("Kept your existing MGM-FIXES.CFG.");
 
         if (writeRbx) InstallFile(rbxPath, rbx);
         if (writeExe) InstallFile(exePath, exe);
-        Console.WriteLine("MGM-Wide is ready. Start MGM-Wide.exe and open Preferences.");
+        Console.WriteLine("MGM-Fixes is ready. Start MGM-Fixes.exe and open Preferences.");
     }
 
     static int Main(string[] args)
@@ -99,7 +100,7 @@ internal static class Patcher
         bool interactive = args.Length == 0;
         try
         {
-            if (args.Length > 1) throw new ArgumentException("Usage: MGM-Wide-Patcher.exe [game-folder]");
+            if (args.Length > 1) throw new ArgumentException("Usage: MGM-Fixes-Patcher.exe [game-folder]");
             string folder = interactive ? AppDomain.CurrentDomain.BaseDirectory : args[0];
             if (interactive && !File.Exists(Path.Combine(folder, "MINIGOLF.EXE")))
             {
